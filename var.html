@@ -117,8 +117,8 @@ function renderBefintlig(edit){
   app.innerHTML=`
     <p class="lead">Hej ${esc(u.fornamn)}! Som spelare i Höststegen har du en <b style="color:var(--cream)">given plats</b> i vår.
       Bekräfta bara att du vill vara med – senast <b style="color:var(--cream)">${datum(u.deadline)}</b>.</p>
-    <div class="card"><div class="seat"><div class="badge">${esc(badge(u.grupp))}</div>
-      <div><b>Din plats är reserverad</b><small>${esc(u.grupp||'')} i Höststegen · ${esc(u.namn)}</small></div></div></div>
+    <div class="card"><div class="seat"><div class="badge" style="font-size:24px">🎾</div>
+      <div><b>Din plats är reserverad</b><small>${esc(u.namn)} · Vårstegen 2027</small></div></div></div>
     ${FACTS}
     <label class="l" for="kom">Önskemål eller annat (frivilligt)</label>
     <textarea id="kom" placeholder="T.ex. tider som inte passar, eller något vi bör veta">${esc(u.kommentar||'')}</textarea>
