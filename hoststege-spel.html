@@ -485,6 +485,7 @@
 const esc=s=>String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const escAttr=s=>esc(s).replace(/"/g,'&quot;');
 let ROUND=1, INFO=null, ST=[], MATCHES=[], DIV='H', PLAYERS=[], PROFILES=[], ME=null, WEEK=1, ATT={}, NOTE='', POLL=null, CONFIRM_EDIT=false, MTAB='kommande', STATS={}, CMTS={}, REACTS={}, TROPHY={};
+let STAFF=[];
 let POOL=[], POOLST={eligible:false,in_pool:false,antal:0,motstandare:null};
 let WOPICK=0;
 const REMOJI=['🎾','👍','❤️','🏆','🥇','🔥'];
@@ -498,6 +499,7 @@ async function load(){
   document.getElementById('rndbadge').textContent='Omgång '+ROUND;
   [ST,MATCHES,PLAYERS]=await Promise.all([BTS.hostPoolStandings(ROUND), BTS.hostPoolMatches(ROUND), BTS.getPlayers()]);
   try{ PROFILES = BTS.hostPoolProfiles ? (await BTS.hostPoolProfiles(ROUND)) : []; }catch(e){ PROFILES=[]; }
+  try{ STAFF = BTS.hostStaff ? (await BTS.hostStaff()) : []; }catch(e){ STAFF=[]; }
   try{ const tr=BTS.hostTrophies?await BTS.hostTrophies():[]; TROPHY={};
        tr.sort((x,y)=>(x.round-y.round)||String(x.label).localeCompare(y.label))
          .forEach(t=>{ (TROPHY[t.player_id]=TROPHY[t.player_id]||[]).push(t.label); }); }catch(e){ TROPHY={}; }
@@ -519,7 +521,8 @@ function renderLogin(){
     el.innerHTML=`<div class="lin"><span>Inloggad: <b style="color:var(--cream);font-weight:700">${esc(ME.name)}</b></span><button class="lbtn" onclick="logout()">Logga ut</button></div>`;
     return;
   }
-  const roster=[...new Map(ST.map(r=>[r.player_id,r.name])).entries()].map(([id,name])=>({id,name})).sort((a,b)=>a.name.localeCompare(b.name,'sv'));
+  const rmap=new Map(ST.map(r=>[r.player_id,r.name])); STAFF.forEach(s=>{ if(!rmap.has(s.id)) rmap.set(s.id,s.name); });
+  const roster=[...rmap.entries()].map(([id,name])=>({id,name})).sort((a,b)=>a.name.localeCompare(b.name,'sv'));
   const opts='<option value="">Välj ditt namn…</option>'+roster.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
   el.innerHTML=`<div class="lhint">Logga in för att rapportera · PIN = 4 sista i mobilnr</div>
     <div class="lrow">
@@ -538,7 +541,8 @@ async function doLogin(){
     const ok=await BTS.hostPinOk(id,pin);
     if(!ok){ if(err) err.textContent='Fel PIN — försök igen.'; return; }
     const row=ST.find(x=>x.player_id===id);
-    ME={id, name:row?row.name:'', pin};
+    const st=STAFF.find(x=>x.id===id);
+    ME={id, name:row?row.name:(st?st.name:''), pin};
     localStorage.setItem('bts_host_me', JSON.stringify(ME));
     if(row){ DIV=row.division; OPEN.add(row.division+'-'+row.label); }
     renderLogin(); render();
@@ -563,6 +567,8 @@ function renderConfirm(){
   const inLadder = ME && ST.some(r=>r.player_id===ME.id);
   const noteHtml = NOTE ? `<div class="cnote">📍 ${esc(NOTE)}</div>` : '';
 
+  // Inloggad funktionär (spelar inte) → ingen spelknapp.
+  if(ME && !inLadder){ el.innerHTML = noteHtml; return; }
   // Inte inloggad → bara inloggningsknappen.
   if(!inLadder){
     el.innerHTML = noteHtml + `<button class="repbtn" onclick="focusLogin()">Logga in för att rapportera &amp; bekräfta →</button>`;

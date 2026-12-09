@@ -745,6 +745,12 @@ const BTS = {
     if (error) throw error;
     return data || [];
   },
+  async hostStaff() {
+    _assert();
+    const { data, error } = await _sb.rpc('bts_host_staff');
+    if (error) throw error;
+    return data || [];
+  },
   async hostContact(viewerId, pin, targetId) {
     _assert();
     const { data, error } = await _sb.rpc('bts_host_contact', { p_viewer_id: viewerId, p_pin: pin || '', p_target_id: targetId });
