@@ -745,6 +745,36 @@ const BTS = {
     if (error) throw error;
     return data || [];
   },
+  // ── Vårstegen 2027: anmälan ──
+  async varGet(token) {
+    _assert();
+    const { data, error } = await _sb.rpc('bts_var_get', { p_token: token });
+    if (error) throw error;
+    return (data && data[0]) || null;
+  },
+  async varSvara(token, svar, kommentar) {
+    _assert();
+    const { error } = await _sb.rpc('bts_var_svara', { p_token: token, p_svar: svar, p_kommentar: kommentar || null });
+    if (error) throw error;
+  },
+  async varNy(name, phone, email, division, kommentar) {
+    _assert();
+    const { data, error } = await _sb.rpc('bts_var_ny', { p_name: name, p_phone: phone, p_email: email, p_division: division, p_kommentar: kommentar || null });
+    if (error) throw error;
+    return (data && data[0]) || null;
+  },
+  async varInbjudenSvara(token, svar, division, kommentar) {
+    _assert();
+    const { data, error } = await _sb.rpc('bts_var_inbjuden_svara', { p_token: token, p_svar: svar, p_division: division || null, p_kommentar: kommentar || null });
+    if (error) throw error;
+    return (data && data[0]) || null;
+  },
+  async varAdmin(key) {
+    _assert();
+    const { data, error } = await _sb.rpc('bts_var_admin', { p_key: key });
+    if (error) throw error;
+    return data || [];
+  },
   async hostStaff() {
     _assert();
     const { data, error } = await _sb.rpc('bts_host_staff');

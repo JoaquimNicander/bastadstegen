@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Vårstegen 2027 · Anmälningar</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0A2B48;--ink:#0E2A45;--muted:#5A6B7C;--line:#DDE5EE;--bg:#EEF2F6;--card:#fff;--clay:#E8520A;--clay-t:#B9440A;--ok:#1E8A55;--okbg:#E3F4EA;--nobg:#F1F3F5;--wait:#FDEBD8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Outfit',-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+  header{background:var(--navy);color:#fff;padding:22px 18px 20px;border-bottom:4px solid var(--clay)}
+  .in{max-width:880px;margin:0 auto}
+  .kick{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#FF9A5A}
+  h1{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:34px;line-height:1;margin:6px 0 0}
+  .sub{color:#C2D8EC;font-size:14px;margin-top:6px}
+  main{padding:18px 16px 40px}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;border-top:4px solid var(--line)}
+  .tile b{display:block;font-family:'Anton',sans-serif;font-weight:400;font-size:34px;line-height:1}
+  .tile small{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .tile.ok{border-top-color:var(--ok)} .tile.no{border-top-color:#9AA8B5} .tile.wait{border-top-color:var(--clay)} .tile.q{border-top-color:#D4E157}
+  .progress{display:flex;height:10px;border-radius:6px;overflow:hidden;gap:2px;margin:14px 0 4px;background:var(--line)}
+  .progress div{height:100%}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 6px;margin-top:16px}
+  h2{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:21px;margin:2px 0 2px}
+  .hint{color:var(--muted);font-size:13.5px;margin:0 0 10px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th{font-family:'Space Mono',monospace;font-weight:400;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  .g{font-family:'Space Mono',monospace;font-size:12px;color:var(--muted);white-space:nowrap}
+  .kom{color:var(--muted);font-size:13px;margin-top:2px}
+  a.tel{color:var(--clay-t);font-weight:700;text-decoration:none;white-space:nowrap}
+  .pill{display:inline-block;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:20px;white-space:nowrap}
+  .pill.ok{background:var(--okbg);color:var(--ok)} .pill.no{background:var(--nobg);color:var(--muted)} .pill.wait{background:var(--wait);color:var(--clay-t)}
+  .state{padding:40px 0;text-align:center;color:var(--muted)}
+  @media(max-width:640px){ .tiles{grid-template-columns:repeat(2,1fr)} .hide-s{display:none} }
+  @media print{ body{background:#fff} section{break-inside:avoid} }
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="kick">Båstadstegen · Anmälningar</div>
+  <h1>Vårstegen 2027</h1>
+  <div class="sub" id="sub">Bekräftelser och kö</div>
+</div></header>
+<main><div class="in" id="app"><div class="state">Laddar…</div></div></main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/bts-data.js"></script>
+<script>
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tel=p=>p?`<a class="tel" href="tel:${esc(String(p).replace(/[^\d+]/g,''))}">${esc(p)}</a>`:'';
+const dt=s=>s?new Date(s).toLocaleDateString('sv-SE',{day:'numeric',month:'short'}):'';
+(async function(){
+  const app=document.getElementById('app');
+  const key=new URLSearchParams(location.search).get('k')||'';
+  if(!key){ app.innerHTML='<div class="state">Länken saknar kod.</div>'; return; }
+  let R;
+  try{ R=await BTS.varAdmin(key); }catch(e){ app.innerHTML='<div class="state">'+(/ogiltig/i.test(e.message||'')?'Ogiltig länk.':'Kunde inte ladda.')+'</div>'; return; }
+  const bef=R.filter(r=>r.kalla==='befintlig'), ko=R.filter(r=>r.kalla==='ny').sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+  const ja=bef.filter(r=>r.svar==='ja'), nej=bef.filter(r=>r.svar==='nej'), vant=bef.filter(r=>!r.svar);
+  const inb=R.filter(r=>r.kalla==='inbjuden'), inbNej=inb.filter(r=>r.svar==='nej'), inbVant=inb.filter(r=>!r.svar);
+  const N=bef.length||1;
+  document.getElementById('sub').textContent=`Sista dag att bekräfta: 31 december · ${bef.length} givna platser`;
+  const row=(r,extra)=>`<tr><td><b>${esc(r.namn)}</b>${r.kommentar?`<div class="kom">”${esc(r.kommentar)}”</div>`:''}</td>
+     <td class="g">${esc(r.grupp||(r.division==='D'?'Dam':'Herr'))}</td>${extra}</tr>`;
+  app.innerHTML=`
+   <div class="tiles">
+     <div class="tile ok"><b>${ja.length}</b><small>Bekräftat</small></div>
+     <div class="tile wait"><b>${vant.length}</b><small>Ej svarat</small></div>
+     <div class="tile no"><b>${nej.length}</b><small>Avstår</small></div>
+     <div class="tile q"><b>${ko.length}</b><small>I kön</small></div>
+   </div>
+   <div class="progress">
+     <div style="flex:${ja.length};background:var(--ok)"></div><div style="flex:${nej.length};background:#9AA8B5"></div><div style="flex:${vant.length};background:var(--clay)"></div>
+   </div>
+   <div class="hint">${Math.round(ja.length/N*100)} % av de givna platserna är bekräftade.</div>
+
+   <section><h2>Ej svarat</h2><p class="hint">Ring eller sms:a innan platsen släpps.</p>
+     <table><tr><th>Namn</th><th>Grupp i höst</th><th>Mobil</th></tr>
+     ${vant.map(r=>row(r,`<td>${tel(r.telefon)}</td>`)).join('')||'<tr><td colspan="3" class="hint">Alla har svarat 🎉</td></tr>'}</table></section>
+
+   <section><h2>Kön</h2><p class="hint">Nya spelare i den ordning de anmält sig.</p>
+     <table><tr><th>#</th><th>Namn</th><th>Mobil</th><th class="hide-s">Mejl</th><th>Anmäld</th></tr>
+     ${ko.map((r,i)=>`<tr><td class="g">${i+1}</td><td><b>${esc(r.namn)}</b> <span class="g">${r.division==='D'?'Dam':'Herr'}</span>${r.kommentar?`<div class="kom">”${esc(r.kommentar)}”</div>`:''}</td><td>${tel(r.telefon)}</td><td class="hide-s">${esc(r.mejl||'')}</td><td class="g">${dt(r.created_at)}</td></tr>`).join('')||'<tr><td colspan="5" class="hint">Ingen i kön ännu.</td></tr>'}</table></section>
+
+   <section><h2>Inbjudna från registret</h2><p class="hint">${inb.length} tidigare spelare har fått en inbjudan. De som tackar ja hamnar i kön ovan. ${inbVant.length} har inte svarat, ${inbNej.length} har tackat nej.</p>
+     <table><tr><th>Namn</th><th>Mobil</th><th>Status</th></tr>
+     ${[...inbNej,...inbVant].map(r=>`<tr><td><b>${esc(r.namn)}</b>${r.kommentar?`<div class="kom">”${esc(r.kommentar)}”</div>`:''}</td><td>${tel(r.telefon)}</td><td>${r.svar==='nej'?'<span class="pill no">Nej tack</span>':'<span class="pill wait">Ej svarat</span>'}</td></tr>`).join('')||'<tr><td colspan="3" class="hint">Alla inbjudna har svarat.</td></tr>'}</table></section>
+
+   <section><h2>Bekräftat</h2>
+     <table><tr><th>Namn</th><th>Grupp i höst</th><th>Svar</th></tr>
+     ${ja.map(r=>row(r,`<td><span class="pill ok">Ja · ${dt(r.svarat_at)}</span></td>`)).join('')||'<tr><td colspan="3" class="hint">Inga bekräftelser ännu.</td></tr>'}</table></section>
+
+   <section><h2>Avstår</h2>
+     <table><tr><th>Namn</th><th>Grupp i höst</th><th>Svar</th></tr>
+     ${nej.map(r=>row(r,`<td><span class="pill no">Avstår · ${dt(r.svarat_at)}</span></td>`)).join('')||'<tr><td colspan="3" class="hint">Ingen har avstått.</td></tr>'}</table></section>`;
+})();
+</script>
+</body>
+</html>

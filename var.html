@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Vårstegen 2027 · Båstadstegen</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0A2B48;--card:#092742;--card2:#113655;--border:#1B3E5C;--border2:#2A5F86;
+    --clay:#E8520A;--clay-t:#FF9A5A;--cream:#F5EDE3;--ink2:#C2D8EC;--ink3:#8FB0CC;--ball:#D4E157;--ok:#3DBE7E}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--cream)}
+  body{font-family:'Outfit',-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+  .hero{position:relative;height:min(46vh,360px);overflow:hidden;background:#061a2c}
+  .hero img{width:100%;height:100%;object-fit:cover;object-position:center 45%;display:block}
+  .bar{height:4px;background:var(--clay)}
+  .wrap{max-width:560px;margin:0 auto;padding:22px 18px 48px}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+  .top img{width:96px;flex:none;margin-top:-4px}
+  .kick{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay-t)}
+  h1{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(40px,11vw,58px);
+     line-height:.95;margin:6px 0 0;letter-spacing:.01em}
+  h1 span{display:inline-block;transform:skewX(-8deg)}
+  h1 em{font-style:normal;color:var(--clay)}
+  .lead{color:var(--ink2);font-size:16px;margin:14px 0 0}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin-top:18px}
+  .seat{display:flex;align-items:center;gap:14px}
+  .seat .badge{flex:none;width:58px;height:58px;border-radius:14px;background:var(--card2);border:1px solid var(--border2);
+     display:flex;align-items:center;justify-content:center;font-family:'Anton',sans-serif;font-size:26px;color:var(--cream)}
+  .seat b{display:block;font-size:17px}
+  .seat small{color:var(--ink3);font-size:13.5px}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-top:18px}
+  .facts div{background:var(--card);padding:12px 14px}
+  .facts b{display:block;font-family:'Anton',sans-serif;font-weight:400;font-size:22px;line-height:1.1}
+  .facts small{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+  .fine{color:var(--ink3);font-size:13px;margin:8px 2px 0}
+  label.l{display:block;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin:16px 0 6px}
+  textarea,input,select{width:100%;font:inherit;font-size:16px;color:var(--cream);background:var(--card2);border:1px solid var(--border2);
+     border-radius:12px;padding:12px 14px;outline:none}
+  textarea{min-height:72px;resize:vertical}
+  textarea:focus,input:focus,select:focus{border-color:var(--clay-t)}
+  .btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font:inherit;font-size:16.5px;font-weight:800;cursor:pointer;margin-top:12px;text-align:center;text-decoration:none}
+  .btn.yes{background:var(--clay);color:#fff}
+  .btn.no{background:transparent;color:var(--ink2);border:1px solid var(--border2);font-weight:600}
+  .btn:disabled{opacity:.6;cursor:default}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg button{padding:13px;border-radius:12px;border:1px solid var(--border2);background:var(--card2);color:var(--ink2);font:inherit;font-weight:700;cursor:pointer}
+  .seg button.on{background:var(--cream);color:var(--bg);border-color:var(--cream)}
+  .proof{text-align:center;color:var(--ink3);font-size:13.5px;margin-top:14px}
+  .proof b{color:var(--cream)}
+  .done{text-align:center;padding:26px 18px}
+  .done .icon{width:68px;height:68px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:32px}
+  .done .icon.ok{background:var(--ok);color:#06210f}
+  .done .icon.ball{background:var(--ball);color:#24310a}
+  .done .icon.no{background:var(--card2);border:1px solid var(--border2)}
+  .done h2{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:30px;line-height:1;margin:4px 0 8px}
+  .done p{color:var(--ink2);margin:0}
+  .link{background:none;border:0;color:var(--clay-t);font:inherit;font-weight:700;cursor:pointer;margin-top:16px;text-decoration:underline;text-underline-offset:3px}
+  .err{color:#FF8A7A;font-size:14px;margin-top:10px;min-height:1em}
+  .foot{margin-top:28px;padding-top:16px;border-top:1px solid var(--border);color:var(--ink3);font-size:13.5px}
+  .foot a{color:var(--clay-t);text-decoration:none;font-weight:700;white-space:nowrap}
+  .state{color:var(--ink2);padding:30px 0;text-align:center}
+</style>
+</head>
+<body>
+<div class="hero"><img src="var-hero.jpg" alt=""></div>
+<div class="bar"></div>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="kick">Båstadstegen · Anmälan</div>
+      <h1><span>Vårstegen <em>2027</em></span></h1>
+    </div>
+    <img src="mail-logga-orange.png" alt="Båstadstegen">
+  </div>
+  <div id="app"><div class="state">Laddar…</div></div>
+  <div class="foot">Frågor? Hör av dig till <b>Mattias Skiöldebrand</b>,
+    <a href="tel:+46737013792">073-701 37 92</a>.</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/bts-data.js"></script>
+<script>
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MAN=['januari','februari','mars','april','maj','juni','juli','augusti','september','oktober','november','december'];
+const datum=d=>{ if(!d) return '31 december'; const x=new Date(d+'T12:00:00'); return x.getDate()+' '+MAN[x.getMonth()]; };
+const token=()=>new URLSearchParams(location.search).get('t')||'';
+const app=document.getElementById('app');
+let U=null, DIV='';
+
+const FACTS=`<div class="facts">
+  <div><b>Söndagar</b><small>Speldag</small></div>
+  <div><b>Januari</b><small>Start</small></div>
+  <div><b>Poolspel</b><small>Format</small></div>
+</div>
+<p class="fine">Spelavgiften är 150 kr per spelomgång och betalas till klubben.</p>`;
+
+function badge(g){ const m=String(g||'').match(/([A-E])$/); return m?m[1]:'★'; }
+
+function renderBefintlig(edit){
+  const u=U;
+  if(u.svar && !edit){
+    if(u.svar==='ja'){
+      app.innerHTML=`<div class="card done"><div class="icon ok">✓</div>
+        <h2>Du är med!</h2><p>Din plats i Vårstegen 2027 är bekräftad, ${esc(u.fornamn)}. Vi hör av oss med spelschemat inför starten i januari.</p>
+        ${u.kommentar?`<p style="margin-top:12px;color:var(--ink3);font-size:14px">Ditt önskemål: ”${esc(u.kommentar)}”</p>`:''}
+        <button class="link" onclick="renderBefintlig(true)">Ändra mitt svar</button></div>
+        <div class="proof"><b>${u.bekraftade}</b> spelare har bekräftat hittills</div>`;
+    } else {
+      app.innerHTML=`<div class="card done"><div class="icon no">👋</div>
+        <h2>Tack för beskedet</h2><p>Vi har noterat att du avstår Vårstegen, ${esc(u.fornamn)}. Platsen går vidare till någon i kön.</p>
+        <button class="link" onclick="renderBefintlig(true)">Ångrat dig? Ändra svar</button></div>`;
+    }
+    return;
+  }
+  app.innerHTML=`
+    <p class="lead">Hej ${esc(u.fornamn)}! Som spelare i Höststegen har du en <b style="color:var(--cream)">given plats</b> i vår.
+      Bekräfta bara att du vill vara med – senast <b style="color:var(--cream)">${datum(u.deadline)}</b>.</p>
+    <div class="card"><div class="seat"><div class="badge">${esc(badge(u.grupp))}</div>
+      <div><b>Din plats är reserverad</b><small>${esc(u.grupp||'')} i Höststegen · ${esc(u.namn)}</small></div></div></div>
+    ${FACTS}
+    <label class="l" for="kom">Önskemål eller annat (frivilligt)</label>
+    <textarea id="kom" placeholder="T.ex. tider som inte passar, eller något vi bör veta">${esc(u.kommentar||'')}</textarea>
+    <button class="btn yes" id="bja" onclick="svara('ja')">Ja, jag spelar i vår →</button>
+    <button class="btn no" id="bnej" onclick="svara('nej')">Nej, jag avstår den här gången</button>
+    <div class="err" id="err"></div>
+    ${u.bekraftade?`<div class="proof"><b>${u.bekraftade}</b> spelare har redan bekräftat</div>`:''}`;
+}
+
+async function svara(s){
+  const k=(document.getElementById('kom')||{}).value||'';
+  const b1=document.getElementById('bja'), b2=document.getElementById('bnej'), err=document.getElementById('err');
+  b1.disabled=b2.disabled=true; err.textContent='';
+  try{ await BTS.varSvara(token(), s, k); U=await BTS.varGet(token()); renderBefintlig(false); window.scrollTo({top:0,behavior:'smooth'}); }
+  catch(e){ b1.disabled=b2.disabled=false; err.textContent='Kunde inte spara just nu – försök igen.'; }
+}
+
+function renderInbjuden(edit){
+  const u=U;
+  if(u.svar==='nej' && !edit){
+    app.innerHTML=`<div class="card done"><div class="icon no">👋</div>
+      <h2>Tack för svaret</h2><p>Vi har noterat att du inte är med i vår, ${esc(u.fornamn)}. Välkommen tillbaka en annan säsong!</p>
+      <button class="link" onclick="renderInbjuden(true)">Ångrat dig? Ändra svar</button></div>`;
+    return;
+  }
+  app.innerHTML=`
+    <p class="lead">Hej ${esc(u.fornamn)}! Vårstegen 2027 drar igång i januari. Du finns i vårt register – vill du vara med?
+      Ställ dig i kön, så hör vi av oss efter ${datum(u.deadline)} när vi vet hur många platser som blir lediga.</p>
+    ${FACTS}
+    <div class="card">
+      <label class="l" style="margin-top:0">Jag vill spela i</label>
+      <div class="seg"><button type="button" id="dH" onclick="valjDiv('H')">Herr</button><button type="button" id="dD" onclick="valjDiv('D')">Dam</button></div>
+      <label class="l" for="kom">Nivå, önskemål eller annat (frivilligt)</label>
+      <textarea id="kom" placeholder="T.ex. tider som inte passar"></textarea>
+      <button class="btn yes" id="bja" onclick="inbSvara('ja')">Ja, ställ mig i kön →</button>
+      <button class="btn no" id="bnej" onclick="inbSvara('nej')">Nej tack, inte i vår</button>
+      <div class="err" id="err"></div>
+    </div>`;
+}
+async function inbSvara(s){
+  const err=document.getElementById('err'), b1=document.getElementById('bja'), b2=document.getElementById('bnej');
+  if(s==='ja' && !DIV){ err.textContent='Välj herr eller dam.'; return; }
+  b1.disabled=b2.disabled=true; err.textContent='';
+  try{
+    const r=await BTS.varInbjudenSvara(token(), s, DIV, (document.getElementById('kom')||{}).value||'');
+    U=await BTS.varGet(token());
+    if(s==='ja') renderKo(U); else renderInbjuden(false);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }catch(e){ b1.disabled=b2.disabled=false; err.textContent=(e&&e.message)||'Kunde inte spara – försök igen.'; }
+}
+
+function renderKo(u){
+  app.innerHTML=`<div class="card done"><div class="icon ball">🎾</div>
+    <h2>Du står i kön</h2><p>Tack ${esc(u.fornamn)}! Du är <b style="color:var(--cream)">nummer ${u.ko_plats}</b> i kön till Vårstegen 2027.
+    Efter ${datum(u.deadline)} vet vi hur många platser som blir lediga – då hör vi av oss.</p></div>`;
+}
+
+function renderNy(){
+  app.innerHTML=`
+    <p class="lead">Vill du spela i Båstadstegen i vår? Alla som spelar i höst har förtur, men platser blir ofta lediga.
+      Ställ dig i kön så hör vi av oss efter ${datum('2026-12-31')}.</p>
+    ${FACTS}
+    <div class="card">
+      <label class="l" style="margin-top:0">Jag vill spela i</label>
+      <div class="seg"><button type="button" id="dH" onclick="valjDiv('H')">Herr</button><button type="button" id="dD" onclick="valjDiv('D')">Dam</button></div>
+      <label class="l" for="nm">Namn</label><input id="nm" autocomplete="name">
+      <label class="l" for="ph">Mobilnummer</label><input id="ph" type="tel" autocomplete="tel" inputmode="tel">
+      <label class="l" for="em">Mejl</label><input id="em" type="email" autocomplete="email">
+      <label class="l" for="ko">Nivå eller annat (frivilligt)</label>
+      <textarea id="ko" placeholder="T.ex. hur länge du spelat, ungefärlig nivå"></textarea>
+      <button class="btn yes" id="bny" onclick="skickaNy()">Ställ mig i kön →</button>
+      <div class="err" id="err"></div>
+    </div>`;
+}
+function valjDiv(d){ DIV=d; ['H','D'].forEach(x=>document.getElementById('d'+x).classList.toggle('on',x===d)); }
+async function skickaNy(){
+  const v=id=>(document.getElementById(id).value||'').trim(), err=document.getElementById('err'), b=document.getElementById('bny');
+  if(!DIV){ err.textContent='Välj herr eller dam.'; return; }
+  b.disabled=true; err.textContent='';
+  try{
+    const r=await BTS.varNy(v('nm'),v('ph'),v('em'),DIV,v('ko'));
+    renderKo({fornamn:v('nm').split(' ')[0], ko_plats:r.ko_plats, deadline:'2026-12-31'});
+    window.scrollTo({top:0,behavior:'smooth'});
+  }catch(e){ b.disabled=false; err.textContent=(e&&e.message)||'Kunde inte skicka – försök igen.'; }
+}
+
+(async function(){
+  const t=token();
+  if(!t){ renderNy(); return; }
+  try{
+    U=await BTS.varGet(t);
+    if(!U){ app.innerHTML='<div class="state">Hittar ingen anmälan för den här länken. Hör av dig till Mattias så hjälper han dig.</div>'; return; }
+    if(U.kalla==='ny') renderKo(U); else if(U.kalla==='inbjuden') renderInbjuden(false); else renderBefintlig(false);
+  }catch(e){ app.innerHTML='<div class="state">Kunde inte ladda just nu. Försök igen om en stund.</div>'; }
+})();
+</script>
+</body>
+</html>
