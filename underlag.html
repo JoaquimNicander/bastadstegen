@@ -41,7 +41,13 @@
   .paiddone{background:#e7f6ec;color:#1c7a3f;border:1px solid #bfe6cc;border-radius:12px;padding:14px;
     text-align:center;font-weight:700;margin:2px 0 4px}
   .paidsub{color:#5A6B7C;font-size:12.5px;text-align:center;margin:2px 0 2px}
-  .foot{background:var(--green);color:#C2D8EC;padding:16px 26px;font-size:12px;text-align:center}
+.qa{border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:12px;background:#fff;padding:15px 16px;margin:6px 0 18px}
+  .qa .lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .qa .who{font-size:16px;font-weight:800;margin:5px 0 1px}
+  .qa .role{font-size:13px;color:var(--muted);margin-bottom:10px}
+  .qa a{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-size:15px;font-weight:600;padding:9px 0;border-top:1px solid var(--line)}
+  .qa a span{color:var(--orange);font-weight:800}
+    .foot{background:var(--green);color:#C2D8EC;padding:16px 26px;font-size:12px;text-align:center}
   .state{max-width:520px;margin:40px auto;text-align:center;color:#556}
   @media(max-width:520px){ .head h1{font-size:20px} .pay .swish{font-size:23px} }
 </style>
@@ -98,7 +104,13 @@ function render(u){
         <div class="ref">Ange meddelande: <b>${esc(S.ref)}</b></div>
       </div>
       <div id="paidbox"></div>
-      <p class="lead" style="font-size:13px">Har du frågor om betalningen? Kontakta <b>Mattias Skiöldebrand</b> på <b>073-701 37 92</b>.</p>
+      <div class="qa">
+        <div class="lbl">Frågor om betalningen?</div>
+        <div class="who">Mattias Skiöldebrand</div>
+        <div class="role">Båstad Tennissällskap</div>
+        <a href="tel:+46737013792"><span>📞</span> 073-701 37 92</a>
+        <a href="mailto:mattias.skioldebrand@gmail.com"><span>✉️</span> mattias.skioldebrand@gmail.com</a>
+      </div>
     </div>
     <div class="foot">Båstad Tennissällskap · ${esc(S.titel)}</div>
   </div>`;
