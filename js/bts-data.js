@@ -918,6 +918,12 @@ const BTS = {
     if (error) throw error;
     return data || [];
   },
+  async varMitt(playerId, pin) {
+    _assert();
+    const { data, error } = await _sb.rpc('bts_var_mitt', { p_player_id: playerId, p_pin: pin || '' });
+    if (error) throw error;
+    return (data && data[0]) || null;
+  },
   async hostPinOk(playerId, pin) {
     _assert();
     const { data, error } = await _sb.rpc('bts_host_pin_ok', { p_player_id: playerId, p_pin: pin || '' });

@@ -48,6 +48,21 @@
   .lrow .lbtn{flex:0 0 auto;background:var(--clayg);color:#fff;text-shadow:0 1px 2px rgba(74,18,0,.5);border:0;border-radius:8px;font:inherit;font-weight:700;font-size:14px;padding:10px 14px;cursor:pointer;white-space:nowrap}
   .lin{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:10px}
   .lin .lbtn{background:none;border:1px solid var(--border2);color:var(--muted);border-radius:8px;font:inherit;font-size:11px;padding:7px 12px;cursor:pointer}
+  /* Vårstegen 2027 – påminnelse för inloggad spelare */
+  .vstrip{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:11px 14px;background:#F5EDE3;border-radius:12px;border-left:5px solid var(--clay);cursor:pointer;color:#0A2B48;font-weight:700;font-size:14px}
+  .vstrip b{font-family:'Anton',sans-serif;font-weight:400;letter-spacing:.5px;color:var(--clay);font-size:17px;text-transform:uppercase}
+  .vstrip span.go{margin-left:auto;color:var(--clay);font-weight:800;white-space:nowrap}
+  .vov{position:fixed;inset:0;z-index:200;background:rgba(4,18,32,.82);display:flex;align-items:center;justify-content:center;padding:16px}
+  .vbox{width:100%;max-width:420px;background:#F5EDE3;border-radius:18px;border-top:7px solid var(--clay);padding:26px 22px 22px;color:#0A2B48;position:relative}
+  .vbox .vk{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#5A6B7C}
+  .vbox h3{font-family:'Anton',sans-serif;font-weight:400;font-size:42px;line-height:1;letter-spacing:.5px;text-transform:uppercase;color:var(--clay);margin:16px 0 8px}
+  .vbox .vsub{font-weight:800;font-size:18px;margin:0 0 6px}
+  .vbox p{color:#33475B;font-size:15px;line-height:1.55;margin:0 0 18px}
+  .vbtn{display:block;width:100%;border:0;border-radius:100px;font:inherit;font-weight:800;font-size:16px;padding:15px;cursor:pointer;margin-top:10px}
+  .vbtn.ja{background:#0A2B48;color:#fff}
+  .vbtn.nej{background:#fff;color:#0A2B48;border:1.5px solid #C9D3DD}
+  .vlater{display:block;margin:14px auto 0;background:none;border:0;font:inherit;font-size:13px;color:#5A6B7C;text-decoration:underline;cursor:pointer}
+  .vx{position:absolute;top:10px;right:12px;background:none;border:0;font-size:26px;line-height:1;color:#5A6B7C;cursor:pointer}
   .lerr{color:var(--clay-t);font-size:12px;margin-top:6px}
   /* Spelpoolen */
   .poolbar{margin:0 0 18px}
@@ -513,6 +528,7 @@ async function load(){
   if(ME){ const row=ST.find(r=>r.player_id===ME.id); if(row){ DIV=row.division; OPEN.add(row.division+'-'+row.label); } }
   { const h=(location.hash||'').replace('#','').toLowerCase(); const map={matcher:'M',spelare:'S',herr:'H',dam:'D',pool:'P',spelpool:'P',belaggning:'B',banor:'B',banschema:'B'}; if(map[h]) DIV=map[h]; }
   renderLogin(); renderConfirm(); renderPool(); render();
+  checkVar();
 }
 window.addEventListener('hashchange',()=>{ const h=(location.hash||'').replace('#','').toLowerCase(); const map={matcher:'M',spelare:'S',herr:'H',dam:'D',pool:'P',spelpool:'P',belaggning:'B',banor:'B',banschema:'B'}; if(map[h]){ DIV=map[h]; render(); } });
 function renderLogin(){
@@ -548,9 +564,61 @@ async function doLogin(){
     renderLogin(); render();
     loadPoll().then(renderConfirm);
     goReport();
+    checkVar();
   }catch(e){ if(err) err.textContent='Kunde inte logga in.'; }
 }
-function logout(){ ME=null; POLL=null; localStorage.removeItem('bts_host_me'); renderLogin(); renderConfirm(); renderPool(); render(); }
+function logout(){ ME=null; POLL=null; VAR=null; closeVar(); renderVarStrip(); localStorage.removeItem('bts_host_me'); renderLogin(); renderConfirm(); renderPool(); render(); }
+// ── Vårstegen 2027: påminnelse i inloggat läge ──
+let VAR=null;
+async function checkVar(){
+  VAR=null;
+  if(!ME || !BTS.varMitt) { renderVarStrip(); return; }
+  try{ VAR=await BTS.varMitt(ME.id, ME.pin); }catch(e){ VAR=null; }
+  renderVarStrip();
+  let later=false; try{ later=sessionStorage.getItem('bts_var_later')==='1'; }catch(e){}
+  if(VAR && !VAR.svar && !later) openVar();
+}
+function renderVarStrip(){
+  const lb=document.getElementById('loginbar'); if(!lb) return;
+  let el=document.getElementById('varstrip');
+  if(!(VAR && !VAR.svar)){ if(el) el.remove(); return; }
+  if(!el){ el=document.createElement('div'); el.id='varstrip'; lb.insertAdjacentElement('afterend', el); }
+  el.className='vstrip'; el.onclick=openVar;
+  el.innerHTML='🎾 <span><b>Vårstegen 2027</b><br>Din plats är reserverad</span><span class="go">Bekräfta →</span>';
+}
+function closeVar(){ const o=document.getElementById('varov'); if(o) o.remove(); }
+function varLater(){ try{ sessionStorage.setItem('bts_var_later','1'); }catch(e){} closeVar(); }
+function openVar(){
+  if(!VAR) return; closeVar();
+  const first=esc(String(ME.name||'').split(' ')[0]);
+  const o=document.createElement('div'); o.id='varov'; o.className='vov';
+  o.onclick=e=>{ if(e.target===o) varLater(); };
+  o.innerHTML=`<div class="vbox" role="dialog" aria-modal="true">
+    <button class="vx" onclick="varLater()" aria-label="Stäng">×</button>
+    <div class="vk">Hej ${first}!</div>
+    <h3>Vårstegen 2027</h3>
+    <div class="vsub">Din plats är reserverad</div>
+    <p>Som spelare i höst har du en given plats i vår. Bekräfta med ett tryck senast 31 december.</p>
+    <button class="vbtn ja" onclick="varAnswer('ja')">Ja, jag spelar i vår</button>
+    <button class="vbtn nej" onclick="varAnswer('nej')">Nej, jag avstår</button>
+    <button class="vlater" onclick="varLater()">Påminn mig senare</button>
+  </div>`;
+  document.body.appendChild(o);
+}
+async function varAnswer(svar){
+  const box=document.querySelector('#varov .vbox'); if(!box||!VAR) return;
+  box.querySelectorAll('button').forEach(b=>b.disabled=true);
+  try{
+    await BTS.varSvara(VAR.token, svar);
+    VAR.svar=svar; renderVarStrip();
+    box.innerHTML = svar==='ja'
+      ? `<div class="vk">Klart!</div><h3>Vi ses i vår</h3><p>Din plats i Vårstegen 2027 är bekräftad. Grupper och schema kommer i januari.</p><button class="vbtn ja" onclick="closeVar()">Stäng</button>`
+      : `<div class="vk">Noterat</div><h3>Tack för i år</h3><p>Vi har noterat att du avstår i vår. Ändrar du dig – hör av dig till Mattias.</p><button class="vbtn ja" onclick="closeVar()">Stäng</button>`;
+  }catch(e){
+    box.querySelectorAll('button').forEach(b=>b.disabled=false);
+    alert('Det gick inte att spara – försök igen.');
+  }
+}
 async function loadPoll(){
   POLL=null;
   if(!ME || !BTS.pollAktuell) return;
