@@ -1246,6 +1246,15 @@ function blKort(n){ const p=String(n||'').trim().split(/\s+/); if(p.length<2) re
 function blDag(d){ const dt=new Date(d+'T00:00:00'); const t=dt.toLocaleDateString('sv-SE',{weekday:'long',day:'numeric',month:'long'}); return t.charAt(0).toUpperCase()+t.slice(1); }
 function blChip(d){ const dt=new Date(d+'T00:00:00'); return dt.toLocaleDateString('sv-SE',{weekday:'short',day:'numeric',month:'short'}); }
 function blPick(d){ BLDAG=d; render(); }
+// Varför en bokad bana ändå är ledig: avbokad, w.o. eller redan spelad en annan dag
+function blFri(m){
+  if(!m) return '';
+  if(m.status!=='done') return m.defer_note ? 'av' : '';
+  if(/^w\.?o/i.test(String(m.score||''))) return 'wo';
+  const rep=String(m.reported_at||'').slice(0,10);
+  if(rep && m.play_date && rep < m.play_date) return 'tidig';
+  return '';
+}
 function renderBelaggning(el){
   const bokade=MATCHES.filter(m=>m.play_date && String(m.start_time||'').trim() && String(m.court||'').trim());
   if(!bokade.length){ el.innerHTML='<div class="state">Inga banor utlagda ännu.</div>'; return; }
@@ -1256,14 +1265,14 @@ function renderBelaggning(el){
   const tider=[...new Set(rows.map(m=>m.start_time))].sort();
   const banor=[...new Set(rows.map(m=>m.court))].sort((a,b)=>blNr(a)-blNr(b));
   const at={}; rows.forEach(m=>{ at[m.court+'|'+m.start_time]=m; });
-  let bok=0,av=0; rows.forEach(m=>{ if(m.defer_note && m.status!=='done') av++; else bok++; });
+  let bok=0,av=0; rows.forEach(m=>{ if(blFri(m)) av++; else bok++; });
   const tomma = banor.length*tider.length - rows.length;
 
   let h='<div class="bl-head"><h2>Beläggning</h2><span class="bl-sub">'+esc(blDag(BLDAG))+'</span></div>';
   h+='<div class="bl-dates">'+dagar.map(d=>'<button class="bl-chip'+(d===BLDAG?' on':'')+'" onclick="blPick(\''+d+'\')">'+esc(blChip(d))+'</button>').join('')+'</div>';
   h+='<div class="bl-sum">'
     +'<span><span class="bl-dot bl-d1"></span><b>'+bok+'</b> spelas</span>'
-    +'<span><span class="bl-dot bl-d2"></span><b>'+av+'</b> avbokade</span>'
+    +'<span><span class="bl-dot bl-d2"></span><b>'+av+'</b> frisläppta</span>'
     +'<span><span class="bl-dot bl-d3"></span><b>'+(tomma+av)+'</b> lediga banor</span></div>';
   h+='<div class="bl-scroll"><table class="bl-tab"><thead><tr><th class="c0">Bana</th>';
   tider.forEach(t=>{ h+='<th>'+esc(t)+'</th>'; });
@@ -1277,15 +1286,17 @@ function renderBelaggning(el){
     h+='</tr>';
   });
   h+='</tbody></table></div>';
-  h+='<div class="bl-note">Avbokade tider är frisläppta — spelarna kommer överens om en ny tid själva. '
+  h+='<div class="bl-note">Avbokade tider, w.o. och matcher som redan spelats en annan dag är frisläppta — banan är ledig. '
     +'Kan du inte spela trycker du <b>Kan inte spela</b> på din match, så uppdateras schemat direkt.</div>';
   el.innerHTML=h;
 }
 function blCell(m){
   if(!m) return '<div class="bl-cell bl-fri">Ledig</div>';
   const namn=esc(blKort(m.a_name))+' – '+esc(blKort(m.b_name));
-  if(m.defer_note && m.status!=='done'){
-    return '<div class="bl-cell bl-av"><div class="t">✕ Avbokad</div><div class="p">'+namn+'</div><div class="w">Banan är ledig</div></div>';
+  const fri=blFri(m);
+  if(fri){
+    const rub = fri==='wo' ? '✕ W.o.' : fri==='tidig' ? '✓ Redan spelad' : '✕ Avbokad';
+    return '<div class="bl-cell bl-av"><div class="t">'+rub+'</div><div class="p">'+namn+'</div><div class="w">Banan är ledig</div></div>';
   }
   const grp=(m.division==='D'?'Dam':'Herr')+' · Grupp '+esc(m.label);
   return '<div class="bl-cell bl-bok"><div class="p">'+namn+'</div><div class="g">'+grp+'</div></div>';
