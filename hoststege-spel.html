@@ -495,7 +495,7 @@
 <div id="cantmodal" class="pmodal" onclick="if(event.target===this)closeCant()"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/bts-data.js?v=20261211"></script>
+<script src="js/bts-data.js?v=20261216"></script>
 <script>
 const esc=s=>String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const escAttr=s=>esc(s).replace(/"/g,'&quot;');
@@ -575,8 +575,32 @@ async function checkVar(){
   if(!ME || !BTS.varMitt) { renderVarStrip(); return; }
   try{ VAR=await BTS.varMitt(ME.id, ME.pin); }catch(e){ VAR=null; }
   renderVarStrip();
+  await visaNotis();
   let later=false; try{ later=sessionStorage.getItem('bts_var_later')==='1'; }catch(e){}
-  if(VAR && !VAR.svar && !later) openVar();
+  if(VAR && !VAR.svar && !later && !document.getElementById('varov')) openVar();
+}
+// Notis från admin (app_config host_popup_*): visas för inloggad spelare, en gång per notis och enhet
+function visaNotis(){
+  return new Promise(async (klar)=>{
+    if(!ME || !BTS.hostPopup || document.getElementById('notisov')){ klar(); return; }
+    let n=null; try{ n=await BTS.hostPopup(); }catch(e){ n=null; }
+    if(!n || !n.text){ klar(); return; }
+    const nyckel='bts_notis_'+n.id;
+    let sett=false; try{ sett=localStorage.getItem(nyckel)==='1'; }catch(e){}
+    if(sett){ klar(); return; }
+    const o=document.createElement('div'); o.id='notisov'; o.className='vov';
+    const stang=()=>{ try{ localStorage.setItem(nyckel,'1'); }catch(e){} o.remove(); klar(); };
+    o.onclick=e=>{ if(e.target===o) stang(); };
+    o.innerHTML=`<div class="vbox" role="dialog" aria-modal="true">
+      <button class="vx" aria-label="Stäng">×</button>
+      <div class="vk">Viktigt</div>
+      <h3 style="font-size:34px">${esc(n.titel||'Notis')}</h3>
+      <p>${esc(n.text)}</p>
+      <button class="vbtn ja">Okej, uppfattat</button>
+    </div>`;
+    o.querySelector('.vx').onclick=stang; o.querySelector('.vbtn').onclick=stang;
+    document.body.appendChild(o);
+  });
 }
 function renderVarStrip(){
   const lb=document.getElementById('loginbar'); if(!lb) return;

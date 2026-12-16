@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Båstad Stegen</title>
+<link rel="icon" href="../favicon.svg">
+<style>body{margin:0;background:#0A2B48;color:#F5EDE3;font-family:-apple-system,'Segoe UI',sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:16px}a{color:#FF9A5A}</style>
+</head>
+<body>
+<p>Öppnar Båstad Stegen…<br><a id="go" href="../hoststege-spel.html#matcher">Tryck här om inget händer</a></p>
+<script>
+(function(){
+  var FALLBACK='../hoststege-spel.html#matcher';
+  var k=new URLSearchParams(location.search).get('k')||'';
+  var done=false;
+  function go(u){ if(done) return; done=true; location.replace(u||FALLBACK); }
+  if(!k){ go(); return; }
+  var KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ1ZWdnZHF0Z212bGRqYmhjZGZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0NzcyMDEsImV4cCI6MjA5NjA1MzIwMX0.S1zVNm4rEEr5dVijiaLvfVduZZa65BGX_MYjKDKEKRc';
+  setTimeout(go, 2500);
+  fetch('https://fueggdqtgmvldjbhcdfn.supabase.co/rest/v1/rpc/bts_lank_oppna',{
+    method:'POST', headers:{'Content-Type':'application/json','apikey':KEY,'Authorization':'Bearer '+KEY},
+    body:JSON.stringify({p_token:k}), keepalive:true
+  }).then(function(r){return r.ok?r.json():null;}).then(function(t){
+    // bara egna sidor som mål
+    if(typeof t==='string' && /^https:\/\/bastadstegen\.se\//.test(t)) go(t); else go();
+  }).catch(function(){ go(); });
+})();
+</script>
+</body>
+</html>
